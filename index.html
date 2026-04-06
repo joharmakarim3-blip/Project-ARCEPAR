@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rekap Keuangan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container fade-in">
+    <header>
+      <h1>Rekap Hutang Piutang</h1>
+    </header>
+
+    <div class="dashboard-grid">
+      <aside class="sidebar">
+        <div class="card form-card">
+          <div id="addPanel">
+            <h3>Tambah Catatan</h3>
+            <form id="formKeuangan">
+              <div class="form-section">
+                <h4>Informasi Utama</h4>
+                <div class="form-group">
+                  <label>Jenis</label>
+                  <select id="inputTipe">
+                    <option value="AR">Piutang</option>
+                    <option value="AP">Hutang</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Nama</label>
+                  <input id="inputNama">
+                </div>
+                <div class="form-group">
+                  <label>Nominal (Rp)</label>
+                  <input type="number" id="inputNominal">
+                </div>
+              </div>
+              <div class="form-section">
+                <h4>Detail Tambahan</h4>
+                <div class="form-group">
+                  <label>Jatuh Tempo</label>
+                  <input type="date" id="inputTanggal">
+                </div>
+                <div class="form-group">
+                  <label>Bunga (%)</label>
+                  <input type="text" id="inputBunga" placeholder="Contoh: 4,5 atau 4.5">
+                </div>
+                <div class="form-group">
+                  <label>Deskripsi</label>
+                  <input id="inputDeskripsi">
+                </div>
+              </div>
+              <button class="btn-submit" type="submit">Simpan</button>
+            </form>
+          </div>
+
+          <div id="paymentPanel" class="hidden">
+            <h3 id="paymentTitle">Pembayaran Masuk</h3>
+            <div class="payment-summary">
+              <div><strong>Nama</strong><span id="paymentRecordName"></span></div>
+              <div><strong>Total Tagihan</strong><span id="paymentRecordTotal"></span></div>
+              <div><strong>Sisa</strong><span id="paymentRecordDue"></span></div>
+            </div>
+            <form id="formPembayaran">
+              <div class="form-group">
+                <label>Jumlah Pembayaran</label>
+                <input type="number" id="inputPembayaran" min="0">
+              </div>
+              <div class="payment-actions">
+                <button class="btn-submit" type="submit">Simpan Pembayaran</button>
+                <button class="btn-cancel" type="button" id="cancelPayment">Batal</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <div class="summary-cards">
+          <div class="balance-card ar-card">
+            <div class="card-icon">
+              <i class="fas fa-arrow-up"></i>
+            </div>
+            <div class="card-content">
+              <p>Total Piutang</p>
+              <h2 id="textPiutang" class="angka-mono">Rp 0</h2>
+            </div>
+          </div>
+          <div class="balance-card ap-card">
+            <div class="card-icon">
+              <i class="fas fa-arrow-down"></i>
+            </div>
+            <div class="card-content">
+              <p>Total Hutang</p>
+              <h2 id="textHutang" class="angka-mono">Rp 0</h2>
+            </div>
+          </div>
+          <div class="balance-card net-card">
+            <div class="card-icon">
+              <i class="fas fa-balance-scale"></i>
+            </div>
+            <div class="card-content">
+              <p>Net Balance</p>
+              <h2 id="netBalance" class="angka-mono">Rp 0</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="card history-card">
+          <div class="table-responsive" id="tabelContainer">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipe</th>
+                  <th>Nama</th>
+                  <th>Tanggal Dibuat</th>
+                  <th>Deskripsi</th>
+                  <th>Nominal</th>
+                  <th>Bunga</th>
+                  <th>Jatuh Tempo</th>
+                  <th>Total</th>
+                  <th>Dibayar</th>
+                  <th>Sisa</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="isiTabel"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/script.js"></script>
+</body>
+</html>
